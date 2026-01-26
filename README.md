@@ -1,8 +1,8 @@
-# 🍝 Dining Philosophers
+# Dining Philosophers
 
 A multithreaded simulation of the classic **Dining Philosophers Problem** - a fundamental synchronization challenge in computer science that demonstrates deadlock, race conditions, and resource sharing between concurrent processes.
 
-## 📖 The Problem
+## The Problem
 
 Five philosophers sit around a circular table with five forks. Each philosopher alternates between **thinking**, **eating**, and **sleeping**. To eat, a philosopher needs **both** the fork to their left and right. The challenge is to design a solution where:
 
@@ -10,7 +10,7 @@ Five philosophers sit around a circular table with five forks. Each philosopher 
 - No data races occur (thread safety)
 - Resources are shared efficiently (no unnecessary blocking)
 
-## 🚀 Features
+## Features
 
 - **Thread-safe implementation** using mutexes and atomic operations
 - **Deadlock prevention** through smart fork acquisition ordering
@@ -19,7 +19,7 @@ Five philosophers sit around a circular table with five forks. Each philosopher 
 - **Configurable parameters** for different scenarios
 - **Memory leak detection** compatible with Valgrind
 
-## 🛠️ Technical Implementation
+## Technical Implementation
 
 ### Core Concepts
 - **One thread per philosopher** for true parallelism
@@ -28,7 +28,7 @@ Five philosophers sit around a circular table with five forks. Each philosopher 
 - **Timestamp logging** for state transitions
 - **Smart fork ordering** to break circular wait conditions
 
-## 📋 Usage
+## Usage
 
 ### Compilation
 ```bash
@@ -63,7 +63,7 @@ make
 ./philo_exec 5 800 200 200 5
 ```
 
-## 📊 Output Format
+## Output Format
 
 ```
 [timestamp_ms] [philosopher_id] [action]
@@ -80,7 +80,7 @@ make
 400 1 is thinking
 ```
 
-## 🔧 Development
+## Development
 
 ### Memory Leak Detection
 ```bash
@@ -92,7 +92,7 @@ valgrind --leak-check=full ./philo_exec 5 800 200 200
 valgrind --tool=helgrind ./philo_exec 5 800 200 200
 ```
 
-## 🏗️ Project Structure
+## Project Structure
 
 ```
 ├── includes/
@@ -108,7 +108,7 @@ valgrind --tool=helgrind ./philo_exec 5 800 200 200
 └── README.md             # This file
 ```
 
-## 📚 Learning Outcomes
+## Learning Outcomes
 
 This project demonstrates mastery of:
 - **Pthread programming** (mutex, thread creation/joining)
@@ -118,11 +118,11 @@ This project demonstrates mastery of:
 - **Resource management** in concurrent environments
 - **Real-time systems** concepts
 
-## 🤝 Contributing
+## Contributing
 
 Feel free to fork this project and experiment with different deadlock prevention strategies or optimization techniques!
 
-## 📄 License
+## License
 
 This project is part of the 42 School curriculum.
 
