@@ -55,6 +55,7 @@ typedef struct s_data
 	pthread_t			*threads;
 	_Atomic uint64_t	start_time;
 	_Atomic int			simulation_end;
+	_Atomic int			finished_eating;
 }	t_data;
 
 int			cleanup_data(t_data *data);
@@ -75,4 +76,5 @@ int			eat_sleep_ripit(t_philo *philo);
 int			mutex_lock(t_philo *philo);
 int			start_simulation(t_data *data);
 void		one_philo(t_data *data);
+int			all_full(t_data *data);
 #endif

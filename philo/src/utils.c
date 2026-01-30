@@ -17,8 +17,11 @@ void	timestamp_message(t_philo *philo, char *msg)
 	uint64_t	current_time;
 
 	pthread_mutex_lock(&philo->data->print_mutex);
-	current_time = get_time() - philo->data->start_time;
-	printf("%lu %d %s\n", current_time, philo->id, msg);
+	if (philo->data->simulation_end != 1)
+	{
+		current_time = get_time() - philo->data->start_time;
+		printf("%lu %d %s\n", current_time, philo->id, msg);
+	}
 	pthread_mutex_unlock(&philo->data->print_mutex);
 }
 
@@ -75,7 +78,7 @@ int	ft_atoi(const char *nptr, uint64_t *result)
 		num = num * 10 + (*nptr - '0');
 		nptr++;
 	}
-	if (*nptr != '\0')
+	if (*nptr != '\0' || num == 0)
 		return (1);
 	*result = num;
 	return (0);

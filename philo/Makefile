@@ -18,9 +18,7 @@ LDLIBS = -lpthread
 SRC_DIR = src
 OBJ_DIR = object
 
-MAIN_FILES = philos.c sim_start.c philo_routine.c parse.c utils.c
-
-# SRC =   $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c))
+MAIN_FILES = philos.c sim_start.c philo_routine.c parse.c utils.c init.c
 
 SRC = $(addprefix $(SRC_DIR)/, $(MAIN_FILES))
 

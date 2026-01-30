@@ -18,27 +18,17 @@ int	death_check(t_philo *philo)
 	time_since_meal = get_time() - philo->last_meal_time;
 	if (time_since_meal >= philo->data->die_time)
 	{
-		philo->data->simulation_end = 1;
-		timestamp_message(philo, DED);
+		pthread_mutex_lock(&philo->data->print_mutex);
+		if (!philo->data->simulation_end)
+		{
+			philo->data->simulation_end = 1;
+			printf("%lu %d %s\n", get_time() - philo->data->start_time,
+				philo->id, DED);
+		}
+		pthread_mutex_unlock(&philo->data->print_mutex);
 		return (1);
 	}
 	return (0);
-}
-
-int	all_full(t_data *data)
-{
-	int	i;
-
-	if (data->must_eat == -1)
-		return (0);
-	i = 0;
-	while (i < data->num_philos)
-	{
-		if (data->philos[i].meals_eaten < data->must_eat)
-			return (0);
-		i++;
-	}
-	return (1);
 }
 
 void	simulation_monitor(t_data *data)
@@ -60,24 +50,49 @@ void	simulation_monitor(t_data *data)
 	}
 }
 
-int	start_simulation(t_data *data)
+static int	create_threads(t_data *data)
 {
 	int	i;
 
 	i = 0;
 	while (i < data->num_philos)
 	{
-		if (pthread_create(&data->threads[i], NULL, philosopher_routine, &data->philos[i]) != 0)
-			return (cleanup_data(data));
+		if (pthread_create(&data->threads[i], NULL,
+				philosopher_routine, &data->philos[i]) != 0)
+		{
+			data->start_time = get_time();
+			data->simulation_end = 1;
+			while (i > 0)
+			{
+				i--;
+				pthread_join(data->threads[i], NULL);
+			}
+			return (1);
+		}
 		i++;
 	}
+	return (0);
+}
+
+int	start_simulation(t_data *data)
+{
+	int	i;
+
+	if (create_threads(data))
+		return (1);
 	data->start_time = get_time();
+	i = 0;
+	while (i < data->num_philos)
+	{
+		data->philos[i].last_meal_time = data->start_time;
+		i++;
+	}
 	simulation_monitor(data);
 	i = 0;
 	while (i < data->num_philos)
 	{
 		if (pthread_join(data->threads[i], NULL) == -1)
-			return (cleanup_data(data));
+			printf("Error: Thread Joining failed at index %d \n", i);
 		i++;
 	}
 	return (0);
@@ -91,7 +106,6 @@ void	one_philo(t_data *data)
 	data->philos->last_meal_time = get_time();
 	pthread_mutex_lock(data->philos->left_fork);
 	timestamp_message(data->philos, FRK);
-	pthread_mutex_unlock(data->philos->left_fork);
 	timestamp_message(data->philos, THK);
 	while (!data->simulation_end)
 	{
@@ -106,4 +120,5 @@ void	one_philo(t_data *data)
 			data->simulation_end = 1;
 		usleep(1000);
 	}
+	pthread_mutex_unlock(data->philos->left_fork);
 }

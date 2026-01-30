@@ -64,7 +64,10 @@ int	main(int argc, char *argv[])
 		return (1);
 	philos = init_data(data);
 	if (!philos)
-		return (free(data), 1);
+	{
+		free(data);
+		return (1);
+	}
 	if (data->num_philos == 1)
 	{
 		one_philo(data);

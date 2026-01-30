@@ -37,8 +37,10 @@ int	eat_sleep_ripit(t_philo *philo)
 {
 	timestamp_message(philo, EAT);
 	philo->last_meal_time = get_time();
-	philo->meals_eaten++;
 	safe_sleep(philo, philo->data->eat_time);
+	philo->meals_eaten++;
+	if (philo->meals_eaten == philo->data->must_eat)
+		philo->data->finished_eating++;
 	pthread_mutex_unlock(philo->left_fork);
 	pthread_mutex_unlock(philo->right_fork);
 	if (philo->data->simulation_end)
@@ -60,10 +62,10 @@ void	*philosopher_routine(void *arg)
 
 	philo = (t_philo *)arg;
 	while (!philo->data->start_time)
-		;
+		usleep(100);
+	philo->last_meal_time = philo->data->start_time;
 	if ((philo->id - 1) % 2 == 1)
 		usleep(3000);
-	philo->last_meal_time = get_time();
 	timestamp_message(philo, THK);
 	while (!philo->data->simulation_end)
 	{
@@ -73,4 +75,13 @@ void	*philosopher_routine(void *arg)
 			break ;
 	}
 	return (NULL);
+}
+
+int	all_full(t_data *data)
+{
+	if (data->must_eat == -1)
+		return (0);
+	if (data->finished_eating >= data->num_philos)
+		return (1);
+	return (0);
 }
